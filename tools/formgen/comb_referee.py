@@ -1708,8 +1708,32 @@ HTML_STYLESHEET_FIXED_VALUES: dict[tuple[str, str], frozenset[str]] = {
 # moves on all 53 for the identical reason (the script bytes are counted in
 # the structure hash); every entry below is re-derived from the same
 # `build/html` regeneration this comment describes.
+#
+# What each position is, and how it is derived. emit.py appends four
+# executable scripts to every emitted document, in a fixed order, each as
+# `<script>` NEWLINE <the constant> NEWLINE `</script>`. The census parses
+# the script body exactly as it sits between the tags, so each position
+# below is sha256 of "\n" + the emit.py constant + "\n":
+#
+#   position 0: BAND_JS        (the growable-band runtime)
+#   position 1: FIELD_JS       (the field runtime)
+#   position 2: FIELD_DEBUG_JS (the `?debug=fields` overlay; inert unless asked)
+#   position 3: TAB_DEBUG_JS   (the tab-order overlay; inert unless asked)
+#
+# A position moves only when its emit.py constant changes. Position 0 was
+# re-pinned in this change: the band script the emitter ships today changed
+# in hexuria/buwiz-forms 860c39104 ("Constrain hair-tick charboxes and
+# X-squares to one character..."), while the pin still held the hash that
+# a4b69f179 (#14) had set, so the referee rejected every sheet the emitter
+# and the shipped html-frozen corpus actually carry. The new value is
+# sha256 of "\n" + BAND_JS + "\n" as emit.py emits it now, verified equal
+# to the position-0 script body parsed the census's own way out of
+# html-frozen/2551q-2018/index.html and html-frozen/0619e-2018/index.html.
+# Positions 1-3 did not move. The self-test re-derives all four positions
+# from emit.py itself and requires the pin to equal them, so a stale pin
+# fails the self-test rather than passing silently.
 HTML_RUNTIME_SCRIPT_SHA256 = (
-    "56c58ef299d8bb7340f18021fd8af0af67e657becd4c9dd61b3da6421504d1bf",
+    "aebc4922eefa10c6cf29bf367047c49102a733b42b37a0604ebf1f01a0e0fad8",
     "1ed88b99506a819cacf86e3020a2c73c6bac3e12c3d739327b385145d2d13147",
     "4b02351ea0c06079df64225ffd99bc39f5388aff018b1e49928106c0a5b7886a",
     "47a80c75dbd18ba85ef12623bd01867201962d6646ba267fe8efc9d988d396e0",
@@ -2576,6 +2600,33 @@ def sha256_file(path: pathlib.Path) -> str:
 
 def sha256_bytes(payload: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
+
+
+def emitter_runtime_script_hashes() -> tuple[str, ...]:
+    """The four runtime-script hashes exactly as emit.py emits them today.
+
+    emit.py appends BAND_JS, FIELD_JS, FIELD_DEBUG_JS and TAB_DEBUG_JS in
+    that order, each newline-wrapped between `<script>` and `</script>`, so
+    each hash is sha256 of "\n" + the constant + "\n" -- the same bytes
+    the census parses out of a shipped sheet. emit.py is imported lazily
+    here (never at module load) so the referee's normal corpus runs carry
+    no dependency on the emitter, and its own sibling import (`guides`) is
+    satisfied by putting this script's directory on sys.path first, the
+    same shape tab_check.py uses.
+    """
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import emit  # noqa: E402 - sibling module, imported not shelled out
+    return tuple(
+        sha256_bytes(("\n" + constant + "\n").encode("utf-8"))
+        for constant in (
+            emit.BAND_JS, emit.FIELD_JS, emit.FIELD_DEBUG_JS, emit.TAB_DEBUG_JS)
+    )
+
+
+def runtime_script_pin_is_current(pin: Sequence[str]) -> bool:
+    """True only when the pin equals what the emitter ships today."""
+    return tuple(pin) == emitter_runtime_script_hashes()
 
 
 def emitted_structure_sha256(payload: bytes) -> str:
@@ -14046,6 +14097,36 @@ def _self_test_body(_saved_resolutions, _saved_transitions) -> int:
     slot_records(bogus_runtime)
     assert any("runtime scripts disagree" in error
                for error in bogus_runtime.invalid_bindings)
+
+    # The runtime-script pin is pinned against the EMITTER, never against
+    # itself: the expected hashes are re-derived from emit.py's own
+    # constants, so a pin left behind by a band-script change fails here
+    # rather than passing silently (the failure mode that let position 0
+    # sit stale after hexuria/buwiz-forms 860c39104).
+    assert runtime_script_pin_is_current(HTML_RUNTIME_SCRIPT_SHA256), (
+        "HTML_RUNTIME_SCRIPT_SHA256 disagrees with the runtime scripts "
+        "emit.py emits today; re-derive every moved position per the "
+        "comment above the pin")
+    # Negative: the same check must FAIL for a pin that differs from the
+    # emitted scripts in any position, so the positive assertion above is
+    # known able to fail.
+    stale_pin = (
+        "56c58ef299d8bb7340f18021fd8af0af67e657becd4c9dd61b3da6421504d1bf",
+    ) + tuple(HTML_RUNTIME_SCRIPT_SHA256[1:])
+    assert not runtime_script_pin_is_current(stale_pin), (
+        "a pin differing from the emitted scripts must not pass the "
+        "currency check")
+    # And the pin must equal what the shipped corpus actually carries,
+    # parsed the census's own way out of a committed frozen sheet.
+    frozen_parser = SlotParser()
+    frozen_parser.feed(
+        (REPO / "html-frozen/2551q-2018/index.html").read_text(
+            encoding="utf-8"))
+    frozen_parser.close()
+    assert tuple(frozen_parser.runtime_script_hashes) == tuple(
+        HTML_RUNTIME_SCRIPT_SHA256), (
+            "the shipped html-frozen/2551q-2018 sheet's runtime scripts "
+            "disagree with the pin")
 
     def synthetic_ledger_comb(
             x0: float, x1: float, status: str = "resolved",
