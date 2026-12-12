@@ -27,6 +27,19 @@ ledger reads; entries are written only after the owner's yes, in a later PR.
   2 compartments, matching the split. Proposed: `active_composite` over
   partition cells `[p1c77, p1c255]`.
 
+## Panel 7: p1c143 / p1c147 - the tax-agent date boxes
+
+`p1c143-147-panel.png` - the two tax-agent date boxes (row 56), official
+sheet zoom against our corrected frozen sheet at the same region, with the
+corrected construction marked (the two abutting stroked rects in blue, the
+independently drawn MM/DD divider in red, the baseline ticks in green).
+Counts: lattice 4, audit refuses (`published-offender`: `claimed comb owner
+crops a wider source U-frame`), emitted 4, referee 4 measured with every
+anchor matched at the owner's own edges; the MM/DD combs are
+complete-non-offenders. One question for the owner: **the date box has
+three parts, month, day and year, as drawn here? (yes/no)** -
+recommendation and default YES. Nothing here is a ledger entry.
+
 ## Related finding (not a sitting matter) - corrected 2026-12-12
 
 The audit-None verdicts on `p1c143`/`p1c147` (the tax-agent date-of-issue
