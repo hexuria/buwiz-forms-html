@@ -27,14 +27,20 @@ ledger reads; entries are written only after the owner's yes, in a later PR.
   2 compartments, matching the split. Proposed: `active_composite` over
   partition cells `[p1c77, p1c255]`.
 
-## Related finding (not a sitting matter)
+## Related finding (not a sitting matter) - corrected 2026-12-12
 
 The audit-None verdicts on `p1c143`/`p1c147` (the tax-agent date-of-issue
-and date-of-expiry YYYY combs) are not an audit defect. In the official
-artwork the only full-height divider inside those date boxes sits between
-MM and DD; there is no stroke at all between DD and YYYY, so the claimed
-4-slot YYYY comb crops the paper's wider undivided frame and the audit
-correctly refuses to corroborate it (`claimed comb owner crops a wider
-source U-frame`). Whether the lattice/emission should keep the MM/DD/YYYY
-split for these two dates is a reviewer decision; it is reported here only
-as evidence.
+and date-of-expiry YYYY combs) are not an audit defect. Corrected extraction
+of the official artwork: each tax-agent date box is drawn as two abutting
+white-filled black-stroked rectangles, one covering MM+DD (x317.15-369.58 /
+x487.37-540.01) and one covering YYYY (x369.59-422.02 / x540.0-592.64), so
+there IS full-height ink exactly at the DD/YYYY boundary (the abutting rect
+edges); the only independently drawn full-height line inside the box is the
+MM/DD divider (x343.37 / x513.68). (An earlier version of this note claimed
+there was no stroke at all between DD and YYYY; that was wrong - the scan
+had looked at line items only, not rect-edge strokes.) The lattice's
+MM/DD/YYYY split therefore follows real full-height ink. Ruling (c) of
+2026-12-12: the MM/DD/YYYY split stays; the withdrawal of the alternative
+MM+DDYYYY re-combing is recorded here. The audit's `claimed comb owner
+crops a wider source U-frame` verdict stands on the corrected extraction as
+the machinery's reading of the abutment geometry.
