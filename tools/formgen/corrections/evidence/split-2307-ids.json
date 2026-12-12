@@ -179,7 +179,7 @@
       "p1c72": "frm2307:txtExpMonth310",
       "p1c73": "frm2307:txtExpTotal10",
       "p1c223": "frm2307:txtExpTax10",
-      "p1c254": "frm2307:txtExpMonth1Total",
+      "p1c254": "frm2307:txtExpTotalMonth1",
       "p1c77": "frm2307:txtExpGrandTotal",
       "p1c255": "frm2307:txtExpTotalTax"
     }
@@ -356,7 +356,7 @@
       "p1c120": "frm2307:txtBusMonth310",
       "p1c121": "frm2307:txtBusTotal10",
       "p1c253": "frm2307:txtBusTax10",
-      "p1c256": "frm2307:txtBusMonth1Total",
+      "p1c256": "frm2307:txtBusTotalMonth1",
       "p1c125": "frm2307:txtBusGrandTotal",
       "p1c257": "frm2307:txtBusTotalTax"
     }

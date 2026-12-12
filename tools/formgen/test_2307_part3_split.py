@@ -75,7 +75,7 @@ for section, rec, alloc in (("exp", REC_A, ALLOC["exp"]), ("bus", REC_B, ALLOC["
         # the row's edits: exactly two, anchored on the merged cells
     # the totals row keys
     totals = alloc["totals"]
-    check(keys.get(totals["month1"]) == f"frm2307:txt{prefix}Month1Total",
+    check(keys.get(totals["month1"]) == f"frm2307:txt{prefix}TotalMonth1",
           f"{section} totals: month1 key", str(keys.get(totals["month1"])))
     check(keys.get(totals["total"]) == f"frm2307:txt{prefix}GrandTotal",
           f"{section} totals: grand total key", str(keys.get(totals["total"])))

@@ -146,7 +146,7 @@ def keys(prefix, ids):
     out = {}
     for row, m in ids.items():
         if row == "totals":
-            out[m["month1"]] = f"frm2307:txt{prefix}Month1Total"
+            out[m["month1"]] = f"frm2307:txt{prefix}TotalMonth1"
             out[m["total"]] = f"frm2307:txt{prefix}GrandTotal"
             out[m["tax"]] = f"frm2307:txt{prefix}TotalTax"
             continue
