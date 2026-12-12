@@ -53,20 +53,20 @@ RECORD_CLASSES = (
 
 ACCEPTANCE = {
     "FALSE_NEGATIVE": 0,
-    "R1_keyed_1to1": 167,
+    "R1_keyed_1to1": 175,
     "R2_agent_tin": 4,
-    "R2_no_unique_key": 7693,
+    "R2_no_unique_key": 7808,
     "R4_mixed_cell": 1,
     "R5_plus_FALSE_NEGATIVE": 2125,
-    "bundles": 53,
-    "inventory_files": 44,
+    "bundles": 54,
+    "inventory_files": 45,
     "inventory_null_keys": 972,
-    "inventory_rows": 9754,
-    "keyed_in_bundles_with_inventory": 167,
+    "inventory_rows": 9937,
+    "keyed_in_bundles_with_inventory": 175,
     "keyed_in_bundles_without_inventory": 0,
-    "records_classified": 9990,
+    "records_classified": 10113,
     "resolution_absent": 10,
-    "resolution_exact": 37,
+    "resolution_exact": 38,
     "resolution_skew": 6,
 }
 ACCEPTANCE_FALSE_NEGATIVE_BUNDLES = ()

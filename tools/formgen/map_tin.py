@@ -52,7 +52,7 @@ CORRECTED_TREE_NAME = "forms-corrected"
 STAGE1_TREE_NAME = "forms"
 FORBIDDEN_KEY_CHARS = frozenset("\"<>&")
 # Pin, not a census. Must equal join_census.ACCEPTANCE["R1_keyed_1to1"].
-EXPECTED_R1 = 167
+EXPECTED_R1 = 175
 # G11: sheet pre-prints the branch digits, emit keeps a mixed comb and
 # refuses empty slots. Those cells resolve as the identity but have no
 # input to name. A field (not mixed) with zero inputs is still an error.

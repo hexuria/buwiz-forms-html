@@ -209790,6 +209790,2589 @@
         "cardinality": "exactly-one"
       },
       "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-1",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-1",
+      "source_printed_box_pt": [
+        398.06,
+        104.7,
+        426.41,
+        123.25
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c3",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-2",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-2",
+      "source_printed_box_pt": [
+        424.41,
+        104.7,
+        452.75,
+        123.25
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c4",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/date-yyyy-1",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "date-yyyy-1",
+      "source_printed_box_pt": [
+        450.75,
+        104.7,
+        505.44,
+        123.25
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c5",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-3",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-3",
+      "source_printed_box_pt": [
+        150.5,
+        105.41,
+        178.81,
+        123.25
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c6",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-4",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-4",
+      "source_printed_box_pt": [
+        176.81,
+        105.41,
+        205.13,
+        123.25
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c7",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/date-yyyy-2",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "date-yyyy-2",
+      "source_printed_box_pt": [
+        203.13,
+        105.41,
+        257.76,
+        123.25
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c8",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-1",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-1",
+      "source_printed_box_pt": [
+        206.19,
+        136.27,
+        247.69,
+        153.87
+      ],
+      "official_field_key": "frm2307:txtPayeeTIN1",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c9",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-2",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-2",
+      "source_printed_box_pt": [
+        257.85,
+        136.27,
+        299.52,
+        153.87
+      ],
+      "official_field_key": "frm2307:txtPayeeTIN2",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c11",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-3",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-3",
+      "source_printed_box_pt": [
+        309.2,
+        136.27,
+        350.88,
+        153.87
+      ],
+      "official_field_key": "frm2307:txtPayeeTIN3",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c13",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-branch",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-branch",
+      "source_printed_box_pt": [
+        360.51,
+        136.27,
+        436.44,
+        153.87
+      ],
+      "official_field_key": "frm2307:txtPayeeBranchCode",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c15",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-1",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-1",
+      "source_printed_box_pt": [
+        32.91,
+        163.27,
+        593.47,
+        181.2
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c17",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-2",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-2",
+      "source_printed_box_pt": [
+        33.48,
+        191.72,
+        537.25,
+        209.61
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c18",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-4s-1",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-4s-1",
+      "source_printed_box_pt": [
+        540.83,
+        191.72,
+        592.83,
+        209.61
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c19",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-3",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-3",
+      "source_printed_box_pt": [
+        33.48,
+        220.15,
+        592.31,
+        238.08
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c20",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-extra-1",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-extra-1",
+      "source_printed_box_pt": [
+        207.0,
+        251.48,
+        248.43,
+        269.54
+      ],
+      "official_field_key": "frm2307:txtPayorTIN1",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c21",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-extra-2",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-extra-2",
+      "source_printed_box_pt": [
+        258.5,
+        251.48,
+        299.52,
+        269.54
+      ],
+      "official_field_key": "frm2307:txtPayorTIN2",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c23",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-extra-3",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-extra-3",
+      "source_printed_box_pt": [
+        309.9,
+        251.48,
+        350.88,
+        269.54
+      ],
+      "official_field_key": "frm2307:txtPayorTIN3",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c25",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/tin-extra-branch",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "tin-extra-branch",
+      "source_printed_box_pt": [
+        361.27,
+        251.48,
+        437.27,
+        269.54
+      ],
+      "official_field_key": "frm2307:txtPayorBranchCode",
+      "official_field_key_gap": "",
+      "html_id_hint": "p1c27",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-4",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-4",
+      "source_printed_box_pt": [
+        32.91,
+        278.48,
+        593.47,
+        296.4
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c29",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-5",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-5",
+      "source_printed_box_pt": [
+        33.48,
+        306.92,
+        537.25,
+        324.81
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c30",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-4s-2",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-4s-2",
+      "source_printed_box_pt": [
+        540.83,
+        306.92,
+        592.83,
+        324.81
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c31",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-6",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-6",
+      "source_printed_box_pt": [
+        17.54,
+        364.33,
+        293.13,
+        380.01
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c34",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-7",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-7",
+      "source_printed_box_pt": [
+        291.13,
+        364.33,
+        367.43,
+        380.01
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c35",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-8",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-8",
+      "source_printed_box_pt": [
+        365.43,
+        364.33,
+        439.46,
+        380.01
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c36",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-9",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-9",
+      "source_printed_box_pt": [
+        437.46,
+        364.33,
+        597.94,
+        380.01
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c37",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-10",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-10",
+      "source_printed_box_pt": [
+        17.54,
+        378.01,
+        293.13,
+        393.71
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c38",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-11",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-11",
+      "source_printed_box_pt": [
+        291.13,
+        378.01,
+        367.43,
+        393.71
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c39",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-12",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-12",
+      "source_printed_box_pt": [
+        365.43,
+        378.01,
+        439.46,
+        393.71
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c40",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-13",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-13",
+      "source_printed_box_pt": [
+        437.46,
+        378.01,
+        597.94,
+        393.71
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c41",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-14",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-14",
+      "source_printed_box_pt": [
+        17.54,
+        391.71,
+        293.13,
+        407.39
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c42",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-15",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-15",
+      "source_printed_box_pt": [
+        291.13,
+        391.71,
+        367.43,
+        407.39
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c43",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-16",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-16",
+      "source_printed_box_pt": [
+        365.43,
+        391.71,
+        439.46,
+        407.39
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c44",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-17",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-17",
+      "source_printed_box_pt": [
+        437.46,
+        391.71,
+        597.94,
+        407.39
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c45",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-18",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-18",
+      "source_printed_box_pt": [
+        17.54,
+        405.39,
+        293.13,
+        421.07
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c46",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-19",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-19",
+      "source_printed_box_pt": [
+        291.13,
+        405.39,
+        367.43,
+        421.07
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c47",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-20",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-20",
+      "source_printed_box_pt": [
+        365.43,
+        405.39,
+        439.46,
+        421.07
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c48",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-21",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-21",
+      "source_printed_box_pt": [
+        437.46,
+        405.39,
+        597.94,
+        421.07
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c49",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-22",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-22",
+      "source_printed_box_pt": [
+        17.54,
+        419.07,
+        293.13,
+        434.75
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c50",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-23",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-23",
+      "source_printed_box_pt": [
+        291.13,
+        419.07,
+        367.43,
+        434.75
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c51",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-24",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-24",
+      "source_printed_box_pt": [
+        365.43,
+        419.07,
+        439.46,
+        434.75
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c52",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-25",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-25",
+      "source_printed_box_pt": [
+        437.46,
+        419.07,
+        597.94,
+        434.75
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c53",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-26",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-26",
+      "source_printed_box_pt": [
+        17.54,
+        432.75,
+        293.13,
+        448.43
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c54",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-27",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-27",
+      "source_printed_box_pt": [
+        291.13,
+        432.75,
+        367.43,
+        448.43
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c55",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-28",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-28",
+      "source_printed_box_pt": [
+        365.43,
+        432.75,
+        439.46,
+        448.43
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c56",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-29",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-29",
+      "source_printed_box_pt": [
+        437.46,
+        432.75,
+        597.94,
+        448.43
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c57",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-30",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-30",
+      "source_printed_box_pt": [
+        17.54,
+        446.43,
+        293.13,
+        462.11
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c58",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-31",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-31",
+      "source_printed_box_pt": [
+        291.13,
+        446.43,
+        367.43,
+        462.11
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c59",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-32",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-32",
+      "source_printed_box_pt": [
+        365.43,
+        446.43,
+        439.46,
+        462.11
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c60",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-33",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-33",
+      "source_printed_box_pt": [
+        437.46,
+        446.43,
+        597.94,
+        462.11
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c61",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-34",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-34",
+      "source_printed_box_pt": [
+        17.54,
+        460.11,
+        293.13,
+        475.79
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c62",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-35",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-35",
+      "source_printed_box_pt": [
+        291.13,
+        460.11,
+        367.43,
+        475.79
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c63",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-36",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-36",
+      "source_printed_box_pt": [
+        365.43,
+        460.11,
+        439.46,
+        475.79
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c64",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-37",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-37",
+      "source_printed_box_pt": [
+        437.46,
+        460.11,
+        597.94,
+        475.79
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c65",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-38",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-38",
+      "source_printed_box_pt": [
+        17.54,
+        473.79,
+        293.13,
+        489.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c66",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-39",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-39",
+      "source_printed_box_pt": [
+        291.13,
+        473.79,
+        367.43,
+        489.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c67",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-40",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-40",
+      "source_printed_box_pt": [
+        365.43,
+        473.79,
+        439.46,
+        489.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c68",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-41",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-41",
+      "source_printed_box_pt": [
+        437.46,
+        473.79,
+        597.94,
+        489.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c69",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-42",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-42",
+      "source_printed_box_pt": [
+        17.54,
+        487.47,
+        293.13,
+        503.15
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c70",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-43",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-43",
+      "source_printed_box_pt": [
+        291.13,
+        487.47,
+        367.43,
+        503.15
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c71",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-44",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-44",
+      "source_printed_box_pt": [
+        365.43,
+        487.47,
+        439.46,
+        503.15
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c72",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-45",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-45",
+      "source_printed_box_pt": [
+        437.46,
+        487.47,
+        597.94,
+        503.15
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c73",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-46",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-46",
+      "source_printed_box_pt": [
+        291.13,
+        501.15,
+        367.43,
+        516.83
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c75",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-47",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-47",
+      "source_printed_box_pt": [
+        365.43,
+        501.15,
+        439.46,
+        516.83
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c76",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-48",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-48",
+      "source_printed_box_pt": [
+        437.46,
+        501.15,
+        597.94,
+        516.83
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c77",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-49",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-49",
+      "source_printed_box_pt": [
+        17.54,
+        533.79,
+        293.13,
+        549.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c82",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-50",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-50",
+      "source_printed_box_pt": [
+        291.13,
+        533.79,
+        367.43,
+        549.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c83",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-51",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-51",
+      "source_printed_box_pt": [
+        365.43,
+        533.79,
+        439.46,
+        549.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c84",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-52",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-52",
+      "source_printed_box_pt": [
+        437.46,
+        533.79,
+        597.94,
+        549.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c85",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-53",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-53",
+      "source_printed_box_pt": [
+        17.54,
+        547.47,
+        293.13,
+        563.17
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c86",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-54",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-54",
+      "source_printed_box_pt": [
+        291.13,
+        547.47,
+        367.43,
+        563.17
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c87",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-55",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-55",
+      "source_printed_box_pt": [
+        365.43,
+        547.47,
+        439.46,
+        563.17
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c88",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-56",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-56",
+      "source_printed_box_pt": [
+        437.46,
+        547.47,
+        597.94,
+        563.17
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c89",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-57",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-57",
+      "source_printed_box_pt": [
+        17.54,
+        561.17,
+        293.13,
+        576.86
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c90",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-58",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-58",
+      "source_printed_box_pt": [
+        291.13,
+        561.17,
+        367.43,
+        576.86
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c91",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-59",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-59",
+      "source_printed_box_pt": [
+        365.43,
+        561.17,
+        439.46,
+        576.86
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c92",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-60",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-60",
+      "source_printed_box_pt": [
+        437.46,
+        561.17,
+        597.94,
+        576.86
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c93",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-61",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-61",
+      "source_printed_box_pt": [
+        17.54,
+        574.86,
+        293.13,
+        590.54
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c94",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-62",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-62",
+      "source_printed_box_pt": [
+        291.13,
+        574.86,
+        367.43,
+        590.54
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c95",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-63",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-63",
+      "source_printed_box_pt": [
+        365.43,
+        574.86,
+        439.46,
+        590.54
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c96",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-64",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-64",
+      "source_printed_box_pt": [
+        437.46,
+        574.86,
+        597.94,
+        590.54
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c97",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-65",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-65",
+      "source_printed_box_pt": [
+        17.54,
+        588.54,
+        293.13,
+        604.22
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c98",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-66",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-66",
+      "source_printed_box_pt": [
+        291.13,
+        588.54,
+        367.43,
+        604.22
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c99",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-67",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-67",
+      "source_printed_box_pt": [
+        365.43,
+        588.54,
+        439.46,
+        604.22
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c100",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-68",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-68",
+      "source_printed_box_pt": [
+        437.46,
+        588.54,
+        597.94,
+        604.22
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c101",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-69",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-69",
+      "source_printed_box_pt": [
+        17.54,
+        602.22,
+        293.13,
+        617.9
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c102",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-70",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-70",
+      "source_printed_box_pt": [
+        291.13,
+        602.22,
+        367.43,
+        617.9
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c103",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-71",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-71",
+      "source_printed_box_pt": [
+        365.43,
+        602.22,
+        439.46,
+        617.9
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c104",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-72",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-72",
+      "source_printed_box_pt": [
+        437.46,
+        602.22,
+        597.94,
+        617.9
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c105",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-73",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-73",
+      "source_printed_box_pt": [
+        17.54,
+        615.9,
+        293.13,
+        631.58
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c106",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-74",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-74",
+      "source_printed_box_pt": [
+        291.13,
+        615.9,
+        367.43,
+        631.58
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c107",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-75",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-75",
+      "source_printed_box_pt": [
+        365.43,
+        615.9,
+        439.46,
+        631.58
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c108",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-76",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-76",
+      "source_printed_box_pt": [
+        437.46,
+        615.9,
+        597.94,
+        631.58
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c109",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-77",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-77",
+      "source_printed_box_pt": [
+        17.54,
+        629.58,
+        293.13,
+        645.26
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c110",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-78",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-78",
+      "source_printed_box_pt": [
+        291.13,
+        629.58,
+        367.43,
+        645.26
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c111",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-79",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-79",
+      "source_printed_box_pt": [
+        365.43,
+        629.58,
+        439.46,
+        645.26
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c112",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-80",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-80",
+      "source_printed_box_pt": [
+        437.46,
+        629.58,
+        597.94,
+        645.26
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c113",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-81",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-81",
+      "source_printed_box_pt": [
+        17.54,
+        643.26,
+        293.13,
+        658.94
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c114",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-82",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-82",
+      "source_printed_box_pt": [
+        291.13,
+        643.26,
+        367.43,
+        658.94
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c115",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-83",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-83",
+      "source_printed_box_pt": [
+        365.43,
+        643.26,
+        439.46,
+        658.94
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c116",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-84",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-84",
+      "source_printed_box_pt": [
+        437.46,
+        643.26,
+        597.94,
+        658.94
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c117",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-85",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-85",
+      "source_printed_box_pt": [
+        17.54,
+        656.94,
+        293.13,
+        672.62
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c118",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-86",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-86",
+      "source_printed_box_pt": [
+        291.13,
+        656.94,
+        367.43,
+        672.62
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c119",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-87",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-87",
+      "source_printed_box_pt": [
+        365.43,
+        656.94,
+        439.46,
+        672.62
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c120",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-88",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-88",
+      "source_printed_box_pt": [
+        437.46,
+        656.94,
+        597.94,
+        672.62
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c121",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-89",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-89",
+      "source_printed_box_pt": [
+        291.13,
+        670.62,
+        367.43,
+        686.3
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c123",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-90",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-90",
+      "source_printed_box_pt": [
+        365.43,
+        670.62,
+        439.46,
+        686.3
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c124",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-91",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-91",
+      "source_printed_box_pt": [
+        437.46,
+        670.62,
+        597.94,
+        686.3
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c125",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-92",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-92",
+      "source_printed_box_pt": [
+        17.54,
+        721.02,
+        597.94,
+        751.48
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c127",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-93",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-93",
+      "source_printed_box_pt": [
+        134.23,
+        769.83,
+        258.86,
+        788.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c130",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-5",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-5",
+      "source_printed_box_pt": [
+        316.11,
+        769.83,
+        344.33,
+        788.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c131",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-6",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-6",
+      "source_printed_box_pt": [
+        342.33,
+        769.83,
+        370.53,
+        788.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c132",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/date-yyyy-3",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "date-yyyy-3",
+      "source_printed_box_pt": [
+        368.53,
+        769.83,
+        422.98,
+        788.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c133",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-7",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-7",
+      "source_printed_box_pt": [
+        486.32,
+        769.83,
+        514.63,
+        788.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c134",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-8",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-8",
+      "source_printed_box_pt": [
+        512.63,
+        769.83,
+        540.97,
+        788.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c135",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/date-yyyy-4",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "date-yyyy-4",
+      "source_printed_box_pt": [
+        538.97,
+        769.83,
+        593.47,
+        788.47
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c136",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-94",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-94",
+      "source_printed_box_pt": [
+        17.54,
+        798.38,
+        597.94,
+        828.76
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c193",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/text-95",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "text-95",
+      "source_printed_box_pt": [
+        134.23,
+        847.11,
+        258.86,
+        865.74
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c139",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-9",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-9",
+      "source_printed_box_pt": [
+        316.11,
+        847.11,
+        344.33,
+        865.74
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c141",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-10",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-10",
+      "source_printed_box_pt": [
+        342.33,
+        847.11,
+        370.53,
+        865.74
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c142",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/date-yyyy-5",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "date-yyyy-5",
+      "source_printed_box_pt": [
+        368.53,
+        847.11,
+        422.98,
+        865.74
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c143",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-11",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-11",
+      "source_printed_box_pt": [
+        486.32,
+        847.11,
+        514.63,
+        865.74
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c145",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/comb-2s-12",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "comb-2s-12",
+      "source_printed_box_pt": [
+        512.63,
+        847.11,
+        540.97,
+        865.74
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c146",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
+    },
+    {
+      "id": "extra/2307-2018/p1/date-yyyy-6",
+      "bundle_slug": "extra/2307-2018",
+      "page": 1,
+      "role": "date-yyyy-6",
+      "source_printed_box_pt": [
+        538.97,
+        847.11,
+        593.47,
+        865.74
+      ],
+      "official_field_key": null,
+      "official_field_key_gap": "no unique fields.json key for this box",
+      "html_id_hint": "p1c147",
+      "match": {
+        "kind": "field",
+        "tolerance_pt": 0.25,
+        "cardinality": "exactly-one"
+      },
+      "correction_id": null
     }
   ]
 }

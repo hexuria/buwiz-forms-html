@@ -178,7 +178,7 @@ SELF_TEST_MODULES = (
     "audit", "comb_referee", "gate", "field_identity", "map_tin",
 )
 # Identity coverage pin (I3). Must match field_identity.EXPECTED_FILLABLE_CELLS.
-EXPECTED_FILLABLE_CELLS = 9990
+EXPECTED_FILLABLE_CELLS = 10113
 EXPECTED_UNCATALOGUED_FILLABLES = 0
 SELF_SUPERVISING_SELF_TEST_MODULES = frozenset({"comb_referee", "gate"})
 
@@ -11996,7 +11996,7 @@ def _self_test_body() -> int:
         failures.append("map_tin.py must be included in module self-tests")
     if EXPECTED_UNCATALOGUED_FILLABLES != 0:
         failures.append("I3 coverage pin EXPECTED_UNCATALOGUED_FILLABLES must be 0")
-    if EXPECTED_FILLABLE_CELLS != 9990:
+    if EXPECTED_FILLABLE_CELLS != 10113:
         failures.append("I3 fillable census pin moved without its catalog/self-test twin")
 
     # Built from the census constants rather than repeating 38 and 13 as

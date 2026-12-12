@@ -71,7 +71,7 @@ LEDGER_TEXT_KEYS = ("where", "what")
 
 
 MATCH_KINDS = frozenset({"comb", "field"})
-EXPECTED_FILLABLE_CELLS = 9990
+EXPECTED_FILLABLE_CELLS = 10113
 EXPECTED_UNCATALOGUED_FILLABLES = 0
 
 
@@ -884,7 +884,7 @@ def self_test() -> int:
               and {record["correction_id"] for record in seed}
               == {"C01", "C02", "C03", "C04", "C05", "C06", "C07"},
               str(len(seed)))
-        check("catalog covers every measured fillable cell (9990)",
+        check("catalog covers every measured fillable cell (10113)",
               len(records) == EXPECTED_FILLABLE_CELLS,
               str(len(records)))
         forms = REPO / "forms"
