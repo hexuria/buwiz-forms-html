@@ -50,6 +50,12 @@
         "1707a-2021"
       ]
     },
+    "11c0922f01f0e6f3758dfef6aa495682abb908e29ef642349e06af0319eb6519.png": {
+      "sha256": "11c0922f01f0e6f3758dfef6aa495682abb908e29ef642349e06af0319eb6519",
+      "sources": [
+        "2307-2018"
+      ]
+    },
     "19bca714c83d9553a7b4f7ab9ec56dad6adec2b2cd6b1ec2877ff52ba8405ccc.png": {
       "sha256": "19bca714c83d9553a7b4f7ab9ec56dad6adec2b2cd6b1ec2877ff52ba8405ccc",
       "sources": [
@@ -484,6 +490,7 @@
     "b786a98ac19b79f0671c0d170674a1a64bcd38173ee01593be2d52da2a70365e.png": {
       "sha256": "b786a98ac19b79f0671c0d170674a1a64bcd38173ee01593be2d52da2a70365e",
       "sources": [
+        "2307-2018",
         "2316-2021"
       ]
     },

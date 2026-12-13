@@ -42,6 +42,8 @@ import pathlib
 import re
 import sys
 import tempfile
+from collections import Counter
+from typing import Any
 
 HERE = pathlib.Path(__file__).resolve().parent
 IDENTITY_DIR = HERE / "identity"
@@ -71,8 +73,17 @@ LEDGER_TEXT_KEYS = ("where", "what")
 
 
 MATCH_KINDS = frozenset({"comb", "field"})
-EXPECTED_FILLABLE_CELLS = 9990
+EXPECTED_FILLABLE_CELLS = 10113
+EXPECTED_SEED_CORRECTION_RECORDS = {
+    f"C{index:02d}": 4 for index in range(1, 8)
+}
+# Correction-created cells belong to the extra sheet whose correction record
+# creates them. A new sheet declares its own evidence here; the official/seed
+# census above never moves to admit it. The sheet scope itself is read from
+# each correction record's own `form`.
+EXPECTED_EXTRA_CORRECTION_RECORDS = {"C08": 75, "C09": 75}
 EXPECTED_UNCATALOGUED_FILLABLES = 0
+CORRECTIONS_LEDGER = HERE / "corrections"
 
 
 class FieldCollector(html.parser.HTMLParser):
@@ -111,6 +122,117 @@ class FieldCollector(html.parser.HTMLParser):
             "comb_slots": data.get("data-comb-slots", ""),
             "cell_kind": data.get("data-cell-kind", ""),
         })
+
+
+def _fragment_fillable_count(fragment: str) -> int:
+    collector = FieldCollector()
+    collector.feed(fragment)
+    collector.close()
+    return len(collector.fields)
+
+
+def correction_fillable_metadata(
+        records_dir: pathlib.Path = CORRECTIONS_LEDGER) -> dict[str, dict[str, Any]]:
+    """Scope and net fillable cells of each correction, from its own record.
+
+    The catalog covers the stage-1 tree plus any cells a correction adds.
+    Counting the durable HTML fragments in each edit keeps that census derived
+    from the correction records themselves rather than pinned twice.
+    """
+    metadata: dict[str, dict[str, Any]] = {}
+    for path in sorted(records_dir.glob("*.json")):
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+        entries = parsed if isinstance(parsed, list) else [parsed]
+        for record in entries:
+            correction_id = record.get("id")
+            form = record.get("form")
+            edits = record.get("edits")
+            if not isinstance(correction_id, str) or not correction_id:
+                raise ValueError(f"{path.name}: correction id is not a string")
+            if not isinstance(form, str) or not form:
+                raise ValueError(f"{path.name}: correction form is not a string")
+            if not isinstance(edits, list):
+                raise ValueError(f"{path.name}: correction edits are not a list")
+            delta = 0
+            for edit in edits:
+                if not isinstance(edit, dict):
+                    raise ValueError(f"{path.name}: correction edit is not an object")
+                find = edit.get("find")
+                replace = edit.get("replace")
+                if not isinstance(find, str) or not isinstance(replace, str):
+                    raise ValueError(f"{path.name}: correction edit spans are not strings")
+                delta += (_fragment_fillable_count(replace)
+                          - _fragment_fillable_count(find))
+            prior = metadata.setdefault(correction_id, {"form": form, "created": 0})
+            if prior["form"] != form:
+                raise ValueError(f"{path.name}: correction id changes form scope")
+            prior["created"] += delta
+    return metadata
+
+
+def catalog_census_failures(records: list[dict[str, Any]],
+                            measured_fillable: int,
+                            correction_metadata: dict[str, dict[str, Any]]) -> list[str]:
+    """Exact census errors, with seed and extra-sheet evidence kept separate."""
+    failures = []
+    tagged = [record for record in records if record.get("correction_id")]
+
+    seed_counts = Counter(record["correction_id"] for record in tagged
+                          if record["correction_id"] in EXPECTED_SEED_CORRECTION_RECORDS)
+    if seed_counts != Counter(EXPECTED_SEED_CORRECTION_RECORDS):
+        failures.append(
+            "C01–C07 seed identity census "
+            f"{dict(sorted(seed_counts.items()))} != {EXPECTED_SEED_CORRECTION_RECORDS}")
+
+    extra_scopes: dict[str, str] = {}
+    extra_created = 0
+    for correction_id in EXPECTED_EXTRA_CORRECTION_RECORDS:
+        metadata = correction_metadata.get(correction_id)
+        if metadata is None:
+            failures.append(f"{correction_id}: declared correction is absent from the ledger")
+            continue
+        form = metadata["form"]
+        if not form.startswith("extra/"):
+            failures.append(f"{correction_id}: extra-sheet correction scopes to {form}")
+            continue
+        extra_scopes[correction_id] = form
+        extra_created += int(metadata["created"])
+
+    expected_by_slug: dict[str, dict[str, int]] = {}
+    for correction_id, expected in EXPECTED_EXTRA_CORRECTION_RECORDS.items():
+        slug = extra_scopes.get(correction_id)
+        if slug is not None:
+            expected_by_slug.setdefault(slug, {})[correction_id] = expected
+    for slug, expected in expected_by_slug.items():
+        actual = Counter(record["correction_id"] for record in tagged
+                         if record.get("bundle_slug") == slug
+                         and record["correction_id"] in expected)
+        if actual != Counter(expected):
+            failures.append(
+                f"{slug} correction-tagged identity census "
+                f"{dict(sorted(actual.items()))} != {expected}")
+
+    extra_ids = set(EXPECTED_EXTRA_CORRECTION_RECORDS)
+    allowed_ids = set(EXPECTED_SEED_CORRECTION_RECORDS) | extra_ids
+    out_of_scope = []
+    for record in tagged:
+        correction_id = record["correction_id"]
+        slug = record.get("bundle_slug")
+        if correction_id not in allowed_ids:
+            out_of_scope.append(f"{record.get('id')}:{correction_id}")
+            continue
+        if correction_id in extra_ids and slug != extra_scopes.get(correction_id):
+            out_of_scope.append(f"{record.get('id')}:{correction_id}@{slug}")
+    if out_of_scope:
+        failures.append("correction identities outside their declared scope: "
+                        + ", ".join(out_of_scope[:5]))
+
+    expected_records = measured_fillable + extra_created
+    if len(records) != expected_records:
+        failures.append(
+            f"catalog identity census {len(records)} != {measured_fillable} measured "
+            f"+ {extra_created} correction-created")
+    return failures
 
 
 def _page_prefix(html_id: str) -> str:
@@ -878,18 +1000,70 @@ def self_test() -> int:
     check("shipped catalog is well formed", not errors, "; ".join(errors[:3]))
     if catalog:
         records = catalog.get("records", [])
-        seed = [record for record in records if record.get("correction_id")]
-        check("C01–C07 seed identities are still present (28)",
-              len(seed) == 28
-              and {record["correction_id"] for record in seed}
-              == {"C01", "C02", "C03", "C04", "C05", "C06", "C07"},
-              str(len(seed)))
-        check("catalog covers every measured fillable cell (9990)",
-              len(records) == EXPECTED_FILLABLE_CELLS,
-              str(len(records)))
         forms = REPO / "forms"
-        if forms.is_dir():
-            cover = coverage_tree(catalog, forms)
+        cover = coverage_tree(catalog, forms) if forms.is_dir() else None
+        measured_fillable = (int(cover["fillable"]) if cover is not None
+                             else EXPECTED_FILLABLE_CELLS)
+        correction_metadata = correction_fillable_metadata()
+        census_errors = catalog_census_failures(records, measured_fillable,
+                                                correction_metadata)
+        check("catalog census keeps seed and extra-sheet evidence exact",
+              not census_errors, "; ".join(census_errors[:3]))
+        seed_count = sum(1 for record in records
+                         if record.get("correction_id")
+                         in EXPECTED_SEED_CORRECTION_RECORDS)
+        check("C01–C07 seed identities are still present (28)",
+              seed_count == sum(EXPECTED_SEED_CORRECTION_RECORDS.values()),
+              str(seed_count))
+
+        def mutated_census_errors(mutate):
+            mutated = [dict(record) for record in records]
+            mutate(mutated)
+            return catalog_census_failures(mutated, measured_fillable,
+                                           correction_metadata)
+
+        def drop_one_seed(mutated):
+            record = next(record for record in mutated
+                          if record.get("correction_id") == "C01")
+            record["correction_id"] = None
+
+        check("an official seed census change fails",
+              any("seed identity census" in error
+                  for error in mutated_census_errors(drop_one_seed)))
+
+        def add_official_record(mutated):
+            record = dict(next(record for record in mutated
+                               if not record.get("bundle_slug", "").startswith("extra/")))
+            record["id"] = record["id"] + "/unexpected-self-test-copy"
+            mutated.append(record)
+
+        check("an unexpected official-form record fails",
+              any("catalog identity census" in error
+                  for error in mutated_census_errors(add_official_record)))
+
+        def move_extra_tag_to_official(mutated):
+            record = next(record for record in mutated
+                          if record.get("correction_id") == "C08")
+            record["correction_id"] = None
+            official = next(record for record in mutated
+                            if not record.get("bundle_slug", "").startswith("extra/")
+                            and not record.get("correction_id"))
+            official["correction_id"] = "C08"
+
+        check("an extra-sheet correction tag on an official form fails",
+              any("outside their declared scope" in error
+                  for error in mutated_census_errors(move_extra_tag_to_official)))
+
+        def drop_2307_tag(mutated):
+            record = next(record for record in mutated
+                          if record.get("correction_id") == "C09"
+                          and record.get("bundle_slug") == "extra/2307-2018")
+            record["correction_id"] = None
+
+        check("a 2307 record missing its C08/C09 tag fails",
+              any("extra/2307-2018 correction-tagged identity census" in error
+                  for error in mutated_census_errors(drop_2307_tag)))
+        if cover is not None:
             check("forms/ fillable coverage is 0 uncatalogued",
                   int(cover["fillable"]) == EXPECTED_FILLABLE_CELLS
                   and int(cover["covered"]) == EXPECTED_FILLABLE_CELLS
@@ -1015,6 +1189,12 @@ def self_test() -> int:
               mixed_result["status"] == "resolved"
               and mixed_result["resolved_html_id"] == "p1c19",
               str(mixed_result))
+
+        one_field = _text("p1c90", 1.0, 2.0, 3.0, 4.0)
+        two_fields = one_field + _text("p1c91", 5.0, 2.0, 3.0, 4.0)
+        check("correction census derives a net created fillable cell",
+              (_fragment_fillable_count(two_fields)
+               - _fragment_fillable_count(one_field)) == 1)
 
         cover_tree = pathlib.Path(tmp) / "cover"
         _write_html(

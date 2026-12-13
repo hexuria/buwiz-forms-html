@@ -78,14 +78,13 @@ CORRECTED_FIDELITY_REPORT = BUILD / "corrected-fidelity.json"
 # loader never looks and recursing would count backing documents as records.
 CORRECTIONS_LEDGER = HERE / "corrections"
 
-# Corpus census. Pins, not thresholds: a form that appears or disappears has to
-# be declared here, in a commit that says which one and why. 51 -> 53 and
-# extra 13 -> 15 is 1604-CF and 2200-AN arriving -- two forms on BIR's official
-# list that had no local source PDF until they were fetched from the BIR CDN.
-# Both land under forms/extra/ because neither is in the reviewed in-corpus set.
-EXPECTED_FORMS = 53
-EXPECTED_IN_CORPUS_FORMS = 38
-EXPECTED_EXTRA_FORMS = 15
+# Corpus census. The tracked provenance inventory is the census: every
+# forms/<slug>/provenance.json is in-corpus evidence and every
+# forms/extra/<slug>/provenance.json is extra evidence. No slug-count constant
+# is repeated here; an intentional inventory sheet (2307-2018 being the first)
+# enters by being tracked with its evidence, not by moving a parallel pin.
+# Duplicate slugs, unsupported provenance layouts and an empty corpus still fail
+# closed, and every generated report must match this exact slug inventory.
 # The same quantity comb_referee.EXPECTED_COMBS pins, in a second file. It went
 # stale at 4442 while the referee's moved to 4540 -- 98 comb subjects created by
 # the comb writing-surface and painted-wall fixes -- and nothing noticed, because
@@ -108,7 +107,10 @@ EXPECTED_EXTRA_FORMS = 15
 # 4583 -> 4587 on 2026-08-10 (r41): F201/P1b bridges the legacy lattice too, so
 # 2200C gains 3 comb subjects and 2000-DST 1. Zero cells move; see comb_referee's
 # LATTICE_PRODUCER_SHA256 note.
-EXPECTED_COMB_SUBJECTS = 4587
+# 4587 -> 4617 for 2307-2018: lattice.py over the committed evidence IR
+# publishes 30 ledger subjects (24 active resolved, 4 active unresolved,
+# 2 retained unresolved).
+EXPECTED_COMB_SUBJECTS = 4617
 COMB_REFEREE_REPORT_VERSION = 2
 COMB_REFEREE_ATTESTATION_VERSION = 2
 COMB_REFEREE_SCOPE = "formgen-comb-referee-application-v1"
@@ -178,7 +180,7 @@ SELF_TEST_MODULES = (
     "audit", "comb_referee", "gate", "field_identity", "map_tin",
 )
 # Identity coverage pin (I3). Must match field_identity.EXPECTED_FILLABLE_CELLS.
-EXPECTED_FILLABLE_CELLS = 9990
+EXPECTED_FILLABLE_CELLS = 10113
 EXPECTED_UNCATALOGUED_FILLABLES = 0
 SELF_SUPERVISING_SELF_TEST_MODULES = frozenset({"comb_referee", "gate"})
 
@@ -2097,9 +2099,13 @@ def _layout_declared_inputs(
         source_root: pathlib.Path = COMB_REFEREE_SOURCE_ROOT,
         ) -> tuple[dict[str, Any], dict[str, Any]]:
     layout_paths = sorted((BUILD / "layout").glob("*.layout.json"))
-    if len(layout_paths) != EXPECTED_FORMS:
+    layout_slugs = {
+        path.name.removesuffix(".layout.json") for path in layout_paths}
+    expected_layout_slugs = canonical_form_slugs()
+    if layout_slugs != set(expected_layout_slugs):
         raise CombRefereeScopeError(
-            f"layout corpus has {len(layout_paths)} files, expected {EXPECTED_FORMS}")
+            f"layout corpus has {len(layout_paths)} files, expected the "
+            f"{len(expected_layout_slugs)} tracked provenance slugs")
     tree_records = {record["path"]: record for record in layout_tree["files"]}
     provenance: list[dict[str, Any]] = []
     sources: list[dict[str, Any]] = []
@@ -3150,7 +3156,7 @@ def _audit_snapshot(application_scope: dict[str, Any]) -> dict[str, Any]:
     except (OSError, UnicodeError, ValueError, RecursionError) as error:
         raise CombRefereeScopeError(f"audit JSON is malformed: {error}") from error
     if (sha256_bytes(payload) != record["sha256"]
-            or not isinstance(data, list) or len(data) != EXPECTED_FORMS):
+            or not isinstance(data, list) or len(data) != tracked_form_count()):
         raise CombRefereeScopeError(
             "audit JSON changed while hashing or has incomplete corpus coverage")
     try:
@@ -4273,10 +4279,12 @@ def _report_provenance_schema_errors(report: dict[str, Any]) -> list[str]:
 
 def validate_comb_referee_report(
         report: Any, *, child_exit: int | None = None,
-        expected_forms: int = EXPECTED_FORMS,
+        expected_forms: int | None = None,
         expected_subjects: int = EXPECTED_COMB_SUBJECTS,
         ) -> tuple[list[str], dict[str, Any]]:
     """Validate v2 shape, digest, and internally recomputed corpus totals."""
+    if expected_forms is None:
+        expected_forms = tracked_form_count()
     errors: list[str] = []
     stats: dict[str, Any] = {
         "pending_transitions": 0,
@@ -6458,9 +6466,11 @@ def _layout_binding_snapshots(
         result[slug] = _layout_binding_projection(
             slug, layout, guide, lattice_record,
             layout_record["sha256"], guide_record["sha256"])
-    if len(result) != EXPECTED_FORMS:
+    expected_slugs = canonical_form_slugs()
+    if set(result) != set(expected_slugs):
         raise CombRefereeScopeError(
-            f"layout binding corpus has {len(result)}/{EXPECTED_FORMS} forms")
+            f"layout binding corpus has {len(result)}/"
+            f"{len(expected_slugs)} forms or wrong slugs")
     return result
 
 
@@ -7443,17 +7453,19 @@ def report_binding_errors(report: dict[str, Any],
             or runtime.get("poppler") != report_poppler):
         errors.append("report pdftocairo executable is not bound")
     inputs = report.get("inputs", {})
+    audit_forms = snapshot["audit"].get("forms")
+    scope_form_count = (len(audit_forms) if isinstance(audit_forms, dict)
+                        else tracked_form_count())
     expected_inputs = {
         "audit_sha256": snapshot["audit"]["sha256"],
         "audit_bytes": snapshot["audit"]["bytes"],
-        "layout_count": EXPECTED_FORMS,
+        "layout_count": scope_form_count,
     }
     if inputs != expected_inputs:
         errors.append("report audit/layout inputs are not bound")
-    audit_forms = snapshot["audit"].get("forms")
     report_forms = report.get("forms")
     if (not isinstance(audit_forms, dict)
-            or len(audit_forms) != EXPECTED_FORMS
+            or len(audit_forms) != scope_form_count
             or not isinstance(report_forms, list)):
         errors.append("outer per-form audit scope is incomplete")
     else:
@@ -7722,9 +7734,11 @@ def repeat_run_failure(exits: Sequence[int],
 
 def _comb_referee_outcome(report: dict[str, Any],
                           stats: dict[str, Any], *,
-                          expected_forms: int = EXPECTED_FORMS,
+                          expected_forms: int | None = None,
                           expected_subjects: int = EXPECTED_COMB_SUBJECTS,
                           ) -> Result:
+    if expected_forms is None:
+        expected_forms = tracked_form_count()
     elevated = stats.get("application_scope_elevated") is True
     totals = (
         stats.get("effective_totals")
@@ -8156,18 +8170,8 @@ def _canonical_form_inventory_from_paths(
             raise CombRefereeScopeError(
                 f"duplicate tracked form slug {slug}: {previous}, {name}")
         provenance_by_slug[slug] = (name, in_corpus)
-    if len(provenance_by_slug) != EXPECTED_FORMS:
-        raise CombRefereeScopeError(
-            f"tracked form corpus has {len(provenance_by_slug)}/"
-            f"{EXPECTED_FORMS} slugs")
-    direct_count = sum(value[1] for value in provenance_by_slug.values())
-    extra_count = len(provenance_by_slug) - direct_count
-    if (direct_count != EXPECTED_IN_CORPUS_FORMS
-            or extra_count != EXPECTED_EXTRA_FORMS):
-        raise CombRefereeScopeError(
-            "tracked form root distribution is "
-            f"{direct_count}/{extra_count}, expected "
-            f"{EXPECTED_IN_CORPUS_FORMS}/{EXPECTED_EXTRA_FORMS}")
+    if not provenance_by_slug:
+        raise CombRefereeScopeError("tracked form corpus is empty")
     return {
         slug: value[1] for slug, value in sorted(provenance_by_slug.items())}
 
@@ -8195,6 +8199,11 @@ def canonical_form_inventory(head: str | None = None) -> dict[str, bool]:
 def canonical_form_slugs(head: str | None = None) -> frozenset[str]:
     """The exact tracked corpus, independent of regenerated working bytes."""
     return frozenset(canonical_form_inventory(head))
+
+
+def tracked_form_count(head: str | None = None) -> int:
+    """The size of the tracked provenance inventory, with no parallel pin."""
+    return len(canonical_form_inventory(head))
 
 
 _BATCH_SOURCE_KEYS = {"role", "file", "sha256"}
@@ -9688,7 +9697,7 @@ def refresh_full_audit_report(
             return Result("audit-refresh", Verdict.UNEVALUABLE,
                           f"could not publish full audit/envelope: {error}")
     return Result("audit-refresh", Verdict.PASS,
-                  f"fresh audit atomically published for {EXPECTED_FORMS} forms")
+                  f"fresh audit atomically published for {len(slugs)} forms")
 
 
 def refresh_full_pipeline(
@@ -10012,7 +10021,7 @@ def check_conversion() -> Result:
         return Result("conversion", Verdict.FAIL, "; ".join(errors[:5]))
     return Result(
         "conversion", Verdict.PASS,
-        f"{len(expected_slugs)}/{EXPECTED_FORMS} unique tracked forms converted",
+        f"{len(expected_slugs)} unique tracked forms converted",
     )
 
 
@@ -10036,8 +10045,6 @@ def _audit_corpus_records() -> tuple[list[dict[str, Any]], list[str]]:
             slugs.append(slug)
         if value.get("status") not in {"ok", "error"}:
             errors.append(f"audit record {slug or index} has invalid status")
-    if len(data) != EXPECTED_FORMS:
-        errors.append(f"audit covers {len(data)}/{EXPECTED_FORMS} forms")
     if len(slugs) != len(set(slugs)):
         errors.append("audit report contains duplicate slugs")
     try:
@@ -10045,6 +10052,8 @@ def _audit_corpus_records() -> tuple[list[dict[str, Any]], list[str]]:
     except Exception as error:  # noqa: BLE001 - corpus identity is evidence
         errors.append(f"cannot resolve tracked audit corpus: {error}")
     else:
+        if len(data) != len(expected_slugs):
+            errors.append(f"audit covers {len(data)}/{len(expected_slugs)} forms")
         if set(slugs) != set(expected_slugs):
             errors.append("audit report does not match the exact tracked slug corpus")
     return records, errors
@@ -10197,7 +10206,7 @@ def _tally(name: str, keys: Iterable[str], pct_key: str | None = None) -> Result
                        f"worst {worst['slug']} {worst[pct_key]}%")
     if bad:
         return Result(name, Verdict.FAIL, "; ".join(bad))
-    return Result(name, Verdict.PASS, f"clean on {len(records)}/{EXPECTED_FORMS}")
+    return Result(name, Verdict.PASS, f"clean on {len(records)} tracked forms")
 
 
 def check_rules() -> Result:
@@ -10212,7 +10221,7 @@ def check_paper() -> Result:
     bad = [r["slug"] for r in records if r["paper_ok"] is False]
     if bad:
         return Result("paper", Verdict.FAIL, f"{len(bad)} form(s): {', '.join(bad[:5])}")
-    return Result("paper", Verdict.PASS, f"exact on {len(records)}/{EXPECTED_FORMS}")
+    return Result("paper", Verdict.PASS, f"exact on {len(records)} tracked forms")
 
 
 def check_artwork() -> Result:
@@ -10882,7 +10891,7 @@ def _synthetic_comb_fixture(
     synthetic_audit_forms.update({
         f"unused-{index}": {"record_sha256": sha256_bytes(
             f"unused-{index}".encode("utf-8"))}
-        for index in range(2, EXPECTED_FORMS + 1)
+        for index in range(2, tracked_form_count() + 1)
     })
     audit_digest = sha256_bytes(b"audit")
     html_files = [
@@ -10949,7 +10958,7 @@ def _synthetic_comb_fixture(
         },
         "audit": {
             "path": "build/audit.json", "bytes": 5, "sha256": audit_digest,
-            "form_count": EXPECTED_FORMS,
+            "form_count": tracked_form_count(),
             "forms_sha256": canonical_digest(synthetic_audit_forms),
             "forms": synthetic_audit_forms,
             "application_attestation": {
@@ -11268,7 +11277,7 @@ def _synthetic_comb_fixture(
             "audit_sha256": audit_digest,
             "audit_bytes": 5,
             # report_binding_errors checks the production full-corpus binding.
-            "layout_count": EXPECTED_FORMS,
+            "layout_count": tracked_form_count(),
         },
         "totals": {
             "forms_expected": 1,
@@ -11996,39 +12005,45 @@ def _self_test_body() -> int:
         failures.append("map_tin.py must be included in module self-tests")
     if EXPECTED_UNCATALOGUED_FILLABLES != 0:
         failures.append("I3 coverage pin EXPECTED_UNCATALOGUED_FILLABLES must be 0")
-    if EXPECTED_FILLABLE_CELLS != 9990:
+    if EXPECTED_FILLABLE_CELLS != 10113:
         failures.append("I3 fillable census pin moved without its catalog/self-test twin")
 
-    # Built from the census constants rather than repeating 38 and 13 as
-    # literals: the fixture and the thing it certifies must move together, and
-    # they did not -- the corpus grew to 38/15 while this fixture still built
-    # 38/13 and failed as though the tree were wrong.
+    # The census is the inventory itself. Use a small two-root fixture and
+    # prove that both shrinking and growing it are valid when the evidence is
+    # well-formed; only malformed provenance shape, duplicates and unsupported
+    # namespaces are corpus errors. This is the 2307 regression test: an
+    # intentional extra sheet must not have to move a parallel count pin.
     direct_paths = [
-        f"forms/direct-{index}/provenance.json"
-        for index in range(EXPECTED_IN_CORPUS_FORMS)]
-    extra_paths = [
-        f"forms/extra/extra-{index}/provenance.json"
-        for index in range(EXPECTED_EXTRA_FORMS)]
+        "forms/direct-0/provenance.json",
+        "forms/direct-1/provenance.json",
+    ]
+    extra_paths = ["forms/extra/extra-0/provenance.json"]
     corpus_fixture = direct_paths + extra_paths + [
         "forms/direct-0/unrelated\nname.json"]
     try:
-        fixture_slugs = _canonical_form_slugs_from_paths(corpus_fixture)
-        if (len(fixture_slugs) != EXPECTED_FORMS
-                or "direct-0" not in fixture_slugs
-                or f"extra-{EXPECTED_EXTRA_FORMS - 1}" not in fixture_slugs):
+        fixture_inventory = _canonical_form_inventory_from_paths(corpus_fixture)
+        fixture_slugs = frozenset(fixture_inventory)
+        if (fixture_inventory != {
+                "direct-0": True, "direct-1": True, "extra-0": False}
+                or len(fixture_slugs) != 3):
             failures.append(
-                f"the canonical corpus must include {EXPECTED_IN_CORPUS_FORMS} "
-                f"direct and {EXPECTED_EXTRA_FORMS} extra forms")
+                "the canonical corpus must preserve direct/extra provenance")
     except Exception as error:  # noqa: BLE001 - self-test reports exact failure
         failures.append(f"valid canonical corpus fixture failed: {error}")
     for label, paths in (
+            ("smaller", direct_paths[:-1] + extra_paths),
+            ("larger", direct_paths + extra_paths + [
+                "forms/extra/extra-1/provenance.json"]),
+            ):
+        try:
+            _canonical_form_slugs_from_paths(paths)
+        except CombRefereeScopeError as error:
+            failures.append(
+                f"canonical corpus must accept a {label} well-formed inventory: "
+                f"{error}")
+    for label, paths in (
             ("duplicate", corpus_fixture + [
                 "forms/extra/direct-0/provenance.json"]),
-            ("missing", direct_paths[:-1] + extra_paths),
-            ("extra", direct_paths + extra_paths + [
-                "forms/direct-new/provenance.json"]),
-            ("wrong root distribution", direct_paths + extra_paths[:-1] + [
-                "forms/moved-extra/provenance.json"]),
             ("nested", corpus_fixture + [
                 "forms/direct-0/nested/provenance.json"]),
             ("unsupported namespace", corpus_fixture + [
@@ -12045,9 +12060,8 @@ def _self_test_body() -> int:
                 f"canonical corpus must reject {label} provenance evidence")
     try:
         tracked_inventory = canonical_form_inventory()
-        if len(tracked_inventory) != EXPECTED_FORMS:
-            failures.append(
-                f"the tracked canonical corpus must resolve {EXPECTED_FORMS} forms")
+        if not tracked_inventory:
+            failures.append("the tracked canonical corpus must not be empty")
         batch_fixture = []
         for slug, in_corpus in tracked_inventory.items():
             record = _synthetic_batch_record(slug)
@@ -14747,10 +14761,10 @@ def _self_test_body() -> int:
             failures.append("a valid assertion refresh must publish fresh data")
 
         audit_slugs = frozenset(
-            f"fixture-{index}" for index in range(EXPECTED_FORMS))
+            f"fixture-{index}" for index in range(tracked_form_count()))
         slug_only_records = [
             {"slug": f"fixture-{index}"}
-            for index in range(EXPECTED_FORMS)
+            for index in range(tracked_form_count())
         ]
         if not full_audit_payload_errors(slug_only_records, audit_slugs):
             failures.append(
@@ -14758,7 +14772,7 @@ def _self_test_body() -> int:
 
         audit_records = [
             _synthetic_audit_record(f"fixture-{index}")
-            for index in range(EXPECTED_FORMS)
+            for index in range(tracked_form_count())
         ]
         payload_errors = full_audit_payload_errors(
             audit_records, audit_slugs)

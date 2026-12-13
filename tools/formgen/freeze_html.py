@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""Snapshot the 43 inventory HTML bundles into html-frozen/.
+"""Snapshot the inventory HTML bundles into html-frozen/.
 
 Source is the last Stage 2 tree (forms-corrected/), not forms/. Later layout
 edits belong in html-frozen/ as direct HTML commits.
+
+The freeze is the 43 forms of the official package inventory (rules/index.json
+in the product) plus EXTRA_SLUGS: sheets the product prints but the official
+package never shipped (2307, a certificate handed to the payee, is never
+filed, so no census row exists for it).
 """
 
 from __future__ import annotations
@@ -67,6 +72,16 @@ INVENTORY_SLUGS: dict[str, str] = {
     "2552-v2018": "extra/2552-2018",
     "2553-v1999": "extra/2553-1999",
 }
+
+# form_id -> forms-corrected slug for sheets outside the official inventory.
+# Appended after the 43 official forms, sorted by form_id, everywhere the
+# freeze enumerates bundles.
+EXTRA_SLUGS: dict[str, str] = {
+    "2307-v2018": "extra/2307-2018",
+}
+
+# rules/index.json holds the 43 official forms; the freeze carries the extras too.
+FREEZE_COUNT = 43 + len(EXTRA_SLUGS)
 
 COPY_NAMES = ("index.html", "form.css", "guide.css", "guide.html", "provenance.json")
 TEXT_SUFFIXES = {".html", ".css", ".json", ".md"}
@@ -219,7 +234,7 @@ def load_form_ids(index_path: pathlib.Path) -> list[str]:
         raise SystemExit(
             f"error: slug map mismatch missing={missing_map} extra={extra_map}"
         )
-    return form_ids
+    return form_ids + sorted(EXTRA_SLUGS)
 
 
 def verify(
@@ -237,7 +252,7 @@ def verify(
         return 1
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     bundles = inventory.get("bundles") or []
-    if inventory.get("form_count") != 43 or len(bundles) != 43:
+    if inventory.get("form_count") != FREEZE_COUNT or len(bundles) != FREEZE_COUNT:
         print(
             f"error: inventory form_count={inventory.get('form_count')} "
             f"bundles={len(bundles)}",
@@ -246,7 +261,7 @@ def verify(
         return 1
     listed = [row["form_id"] for row in bundles]
     if listed != form_ids:
-        print("error: inventory.json form_id order does not match rules/index.json", file=sys.stderr)
+        print("error: inventory.json form_id order does not match rules/index.json + extras", file=sys.stderr)
         return 1
     missing = []
     for row in bundles:
@@ -302,7 +317,7 @@ def freeze(
         "schema": "html-frozen-v1",
         "freeze_tag": "v1-frozen",
         "source_tree": str(source.relative_to(REPO)) if source.is_relative_to(REPO) else str(source),
-        "form_count": 43,
+        "form_count": FREEZE_COUNT,
         "note": (
             "hexuria/buwiz-forms-html could not be created from this agent "
             "(GitHub createRepository denied). This tree is the product HTML freeze."
@@ -310,8 +325,9 @@ def freeze(
         "bundles": [],
     }
     needed_assets: set[str] = set()
+    slug_map = {**INVENTORY_SLUGS, **EXTRA_SLUGS}
     for form_id in form_ids:
-        slug = INVENTORY_SLUGS[form_id]
+        slug = slug_map[form_id]
         src = source / slug
         html = src / "index.html"
         if not html.is_file():
