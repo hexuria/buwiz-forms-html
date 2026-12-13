@@ -113,7 +113,6 @@ def _load_review_registry():
 review_registry = _load_review_registry()
 
 REPORT_VERSION = 2
-EXPECTED_FORMS = 53
 # 4540 -> 4521 (r14, 1e4da29) -> 4538 (2026-08-07, this change). r14's move was
 # WRONG, and the retraction is here rather than in a note because the number is
 # the evidence. This pin is the LEDGER SUBJECT denominator: `validate_comb_ledger`
@@ -151,7 +150,7 @@ EXPECTED_FORMS = 53
 # divider instead of an unsupported border, so groups that had lost their
 # compartments (2316's TINs, 0605's return-period boxes, 1600WP's item 5)
 # become combs again.
-EXPECTED_COMBS = 4587
+EXPECTED_COMBS = 4617
 # The comparison vocabulary, in ONE place. It was duplicated -- inline in
 # the per-form counts and again in the corpus aggregate -- and the second
 # copy silently dropped `excepted`, so a corpus total under-reported an
@@ -1131,6 +1130,10 @@ EXPECTED_COMBS_BY_SLUG = {
     "2200p-2020": 42,
     "2200s-2018": 66,
     "2200t-2022": 90,
+    # lattice.py over corrections/evidence/2307-2018.ir.json: 24 active
+    # resolved + 4 active unresolved + 2 retained unresolved subjects
+    # (30 in the ledger denominator).
+    "2307-2018": 30,
     "2316-2021": 31,
     "2550-ds-2025": 79,
     "2550m-2007": 21,
@@ -1140,8 +1143,11 @@ EXPECTED_COMBS_BY_SLUG = {
     "2552-2018": 73,
     "2553-1999": 21,
 }
-if (len(EXPECTED_COMBS_BY_SLUG) != EXPECTED_FORMS
-        or sum(EXPECTED_COMBS_BY_SLUG.values()) != EXPECTED_COMBS):
+# The referee corpus is the measured-slug inventory itself: a form enters it
+# only with its comb evidence in the table above, never by moving a separate
+# count constant.
+EXPECTED_FORMS = len(EXPECTED_COMBS_BY_SLUG)
+if sum(EXPECTED_COMBS_BY_SLUG.values()) != EXPECTED_COMBS:
     raise RuntimeError("comb referee corpus pins are internally inconsistent")
 
 # The second half of the census, pinned separately so that the two quantities
@@ -1228,6 +1234,9 @@ EXPECTED_RETAINED_SUBJECTS_BY_SLUG = {
     "2200p-2020": 2,
     "2200s-2018": 1,
     "2200t-2022": 2,
+    # Same generated layout census as the subject table: page 1 retains two
+    # unresolved legacy subjects beside the 28 active ledger subjects.
+    "2307-2018": 2,
     "2550m-2007": 4,
     "2551m-2002": 4,
     "2553-1999": 2,
@@ -2474,6 +2483,11 @@ EXPECTED_HTML_STRUCTURE_SHA256 = {
     "2200p-2020": "6c558749f0cae83b82bb9484831582807c721dfb507f4e743ba08c2f896b444c",
     "2200s-2018": "5e7f5686e19aa361614f6e9b0b20f783e8e17433d1e825473ae24e0b1e7451fc",
     "2200t-2022": "ad66c8a6e4d3195a6a3b4ba181c730f81cad5f3f16978ccdc514fa84ff2dd521",
+    # Generated with the repo pipeline from the committed evidence IR:
+    # lattice.py, guides.py, fonts.py, then the batch-equivalent emit.py
+    # --document form --rule-backend svg. The pin is emitted_structure_sha256
+    # of that output.
+    "2307-2018": "c463cc1024eba2a35a0e69dcc0fd030556cb01c93706f834129a4e867d6332ba",
     "2316-2021": "42e9979b5032e1eb77de4ae7290b68cd6fabfdb2168b86d93f4261356741d674",
     "2550-ds-2025": "ca244dfa8be687e2d11c1951f4aed6d37f908d2c2b476c9488af3025def19074",
     "2550m-2007": "135edefefe6fd7950e0077bf7af7cfc405bfd2701926bf7ff18c2f8f5fd73632",
